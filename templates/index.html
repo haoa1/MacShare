@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac屏幕共享</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mac屏幕共享</h1>
+            <div class="status" id="status">连接中...</div>
+        </header>
+        
+        <main>
+            <div class="screen-container">
+                <img id="screen" alt="共享屏幕" />
+                <div class="loading" id="loading">正在加载...</div>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>适配模式:</label>
+                    <select id="fitMode">
+                        <option value="contain">完整显示</option>
+                        <option value="cover">填满屏幕</option>
+                        <option value="fill">拉伸填充</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <button id="screenshotBtn">截图</button>
+                    <button id="fullscreenBtn">全屏</button>
+                </div>
+            </div>
+            
+            <div class="info">
+                <div class="info-item">
+                    <span>分辨率:</span>
+                    <span id="resolution">-</span>
+                </div>
+                <div class="info-item">
+                    <span>延迟:</span>
+                    <span id="latency">-</span>
+                </div>
+                <div class="info-item">
+                    <span>帧率:</span>
+                    <span id="fps">-</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/client.js') }}"></script>
+</body>
+</html>
